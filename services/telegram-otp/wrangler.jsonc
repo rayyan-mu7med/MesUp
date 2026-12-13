@@ -1,0 +1,10 @@
+{
+  // Local foundation configuration only. Phase 1 does not deploy this Worker.
+  "name": "mesup-telegram-otp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "observability": {
+    "enabled": true
+  }
+}

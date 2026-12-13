@@ -55,3 +55,8 @@ Thumbs.db
 # Supabase local state
 supabase/.temp/
 supabase/.branches/
+
+# Cloudflare local state
+.wrangler/
+.dev.vars
+.dev.vars.*

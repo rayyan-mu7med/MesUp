@@ -1,0 +1,30 @@
+{
+  "name": "mesup",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "npm@10.9.4",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/web",
+    "services/telegram-otp",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @mesup/web",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspace @mesup/web && npm run build --workspace @mesup/telegram-otp",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.173.1"
+  }
+}
