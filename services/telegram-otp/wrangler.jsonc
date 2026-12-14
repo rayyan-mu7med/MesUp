@@ -1,10 +1,42 @@
 {
-  // Local foundation configuration only. Phase 1 does not deploy this Worker.
-  "name": "mesup-telegram-otp",
+  // Auth-spike Worker. GET /health always answers; every other route stays
+  // 404 until the D1 binding below exists AND the three secrets are set
+  // (TELEGRAM_BOT_TOKEN, SUPABASE_AUTH_HOOK_SECRET, TELEGRAM_WEBHOOK_SECRET).
+  // Secrets are never written here. See README.md for the deploy contract.
+  //
+  // Deliberately the deployed closed dev spike; production gets its own
+  // name and database later.
+  //
+  // Cron is explicitly empty below, not omitted: the scheduled handler is
+  // operator-run bot setup (src/bot-setup.ts). A Wrangler deploy using this
+  // config without a --triggers override therefore removes the Worker's
+  // Cloudflare cron triggers, whereas omitting triggers would leave remote
+  // schedules untouched. Add a temporary trigger in Cloudflare only after
+  // deploying, and remove it manually after setup; any redeploy clears it.
+  "name": "mesup-auth-spike-dev",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
-  "workers_dev": false,
+  "workers_dev": true,
   "observability": {
     "enabled": true
-  }
+  },
+  "triggers": {
+    "crons": []
+  },
+  "vars": {
+    // Non-secret. Bot username without "@".
+    "TELEGRAM_BOT_USERNAME": "Massuppbot",
+    // Non-secret. Comma-separated exact web origins allowed to create link
+    // attempts cross-origin, e.g. "https://mesup.example". Empty means
+    // same-origin only; there is no wildcard mode.
+    "ALLOWED_ORIGINS": "https://mesup-dev.rayyan-mu.workers.dev,https://mesup-preview.rayyan-mu.workers.dev"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mesup-telegram-otp-dev",
+      "database_id": "85614e58-205c-4795-a6c4-db1676d8d5f3",
+      "migrations_dir": "migrations"
+    }
+  ]
 }

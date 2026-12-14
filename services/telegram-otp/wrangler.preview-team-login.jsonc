@@ -1,0 +1,38 @@
+{
+  // Separate preview-only team-login Worker (Rasha, 2026-12-14).
+  // The main auth Worker (mesup-auth-spike-dev) and its D1 are not
+  // touched by this deployment. Every route except GET /health stays
+  // 404 until the secrets below are set AND the enable flag is "true".
+  //
+  // Secrets (dashboard or wrangler secret put, never in Git):
+  // - SUPABASE_SERVICE_ROLE_KEY: copied directly Supabase -> Cloudflare.
+  // - INTERNAL_TEAM_AUDIT_SECRET: random, generated in Cloudflare.
+  // - INTERNAL_TEAM_ADMIN_SECRET: random, gates setup-link minting.
+  "name": "mesup-preview-team-login",
+  "main": "src/preview-team-login.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "triggers": {
+    "crons": []
+  },
+  "vars": {
+    // Closed until the operator flips this after secrets are in place.
+    "INTERNAL_TEAM_LOGIN_ENABLED": "false",
+    // Preview origin only, exact. Any other origin closes the routes.
+    "INTERNAL_TEAM_ALLOWED_ORIGINS": "https://mesup-preview.rayyan-mu.workers.dev",
+    "INTERNAL_TEAM_USERNAMES": "rayyan,rasha,salma",
+    // Public project URL, not a secret.
+    "SUPABASE_URL": "https://yijqfcpbsasvytrmxjpn.supabase.co"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mesup-preview-team-login",
+      "database_id": "9d44c523-f642-4c04-907a-7f196d14a7c7",
+      "migrations_dir": "migrations-preview"
+    }
+  ]
+}

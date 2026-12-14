@@ -5,4 +5,9 @@
 - [المعمارية](architecture.md): حدود أجزاء النظام وحالته الحالية.
 - [فلو Telegram OTP](telegram-otp.md): ربط Telegram وتوليد الأكواد والتحقق منها.
 - [خارطة الطريق](roadmap.md): ترتيب مراحل البناء المقترح.
+- [خارطة اكتمال الميزات](feature-parity-roadmap.md): مصفوفة حالة صادقة ومراحل A–H وبوابات حصص وخروج، من غير ادعاءات غير مثبتة.
+- [Spike المصادقة](auth-spike.md): حالة Supabase والبوت، وحدود Hook الرسمية، وقرار D1 وجانب Supabase المحلي واختبارات RLS.
+- [تهيئة Supabase للـSpike](supabase-auth-spike-setup.md): خطوات المتصفح الدقيقة للـmigration والـHook والهاتف وحدود المعدل واختبار حسابي فريق، ونقاط التوقف والأسرار والقيم.
 - [الاعتمادية وحصص الاستخدام](reliability-and-quotas.md): ميزانية الطلبات وحدود Realtime والمراقبة وقرارات منع التوقف بسبب الحصص.
+- [تحضير المرحلة الثالثة محليًا](phase3-local-preparation.md): قاعدة الشات الفردي وأدلة Postgres المحلي وحدودها.
+- [تطبيق المرحلة الثالثة](phase3-apply.md): تعليمات SQL Editor الدقيقة لـ`mesup-dev` بفحوص قبلية وتحقق وrollback.

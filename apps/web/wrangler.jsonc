@@ -1,6 +1,7 @@
 {
-  // Local foundation configuration only. Phase 1 does not deploy MesUp.
-  "name": "mesup",
+  // Auth-gate test interface only; not the complete MesUp app.
+  // Public VITE_* build values are supplied at build time, never secrets.
+  "name": "mesup-dev",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",

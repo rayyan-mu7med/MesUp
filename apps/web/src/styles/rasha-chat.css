@@ -1,0 +1,522 @@
+/* Rasha's full design, Stage 2B screens. Loaded last: the chat, search,
+ * profile, settings and state surfaces on design-system.css tokens.
+ * Bubbles 20 with a 6px tail corner, cards 22, fields 18, FAB 20,
+ * composer and chips pill, and every hit area at least 44px even where
+ * the visual stays smaller. RTL comes from logical properties; dark is
+ * the token set, not an inversion. */
+
+.chat-main {
+  flex-direction: column;
+}
+
+/* ---------------------------------------------------------- offline */
+.rasha-offline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  background: var(--ds-warning-surface);
+  color: var(--ds-warning-text);
+  font-size: 13.5px;
+  line-height: 1.55;
+  z-index: 8;
+}
+.rasha-offline svg {
+  flex: 0 0 auto;
+}
+
+/* ---------------------------------------------- 44px hit areas, shape */
+.chat-icon-button,
+.chat-back {
+  width: var(--ds-target);
+  height: var(--ds-target);
+  min-width: var(--ds-target);
+  min-height: var(--ds-target);
+}
+.chat-chip {
+  min-height: var(--ds-target);
+  padding: 6px 16px;
+}
+.chat-search {
+  height: 48px;
+  border-radius: var(--ds-radius-field);
+}
+.chat-search__clear {
+  width: var(--ds-target);
+  height: var(--ds-target);
+  flex: 0 0 auto;
+}
+.chat-list__menu {
+  width: var(--ds-target);
+  height: var(--ds-target);
+  inset-inline-end: 2px;
+  bottom: 0;
+}
+@media (hover: none) {
+  /* The row menu is the accessible path to pin/mute/archive: on touch
+   * it is present, never hover-only or pointer-dead. */
+  .chat-list__menu {
+    opacity: 0.6;
+    pointer-events: auto;
+    transform: none;
+  }
+}
+.chat-bubble__menu {
+  width: var(--ds-target);
+  height: var(--ds-target);
+  top: -6px;
+  inset-inline-end: -6px;
+  border-radius: 50%;
+}
+.chat-reaction {
+  min-height: var(--ds-target);
+  min-width: var(--ds-target);
+  justify-content: center;
+  padding: 4px 12px;
+  font-size: 14px;
+}
+.chat-react-picker button {
+  min-width: var(--ds-target);
+  min-height: var(--ds-target);
+}
+.chat-pop__item,
+.chat-info__row,
+.chat-result,
+.chat-rail__item {
+  min-height: var(--ds-target);
+}
+.chat-older,
+.chat-day-chip.chat-older {
+  min-height: var(--ds-target);
+}
+.group-picker__chosen button,
+.chat-bubble__failed button,
+.chat-upload button {
+  min-height: var(--ds-target);
+  min-width: var(--ds-target);
+}
+.chat-settings__card,
+.chat-info__card,
+.chat-dialog {
+  border-radius: var(--ds-radius-card);
+}
+.chat-pop {
+  border-radius: var(--ds-radius-card);
+}
+.chat-fab {
+  border-radius: var(--ds-radius-fab);
+  background: var(--ds-primary-fill);
+  color: var(--ds-on-primary);
+}
+
+/* ----------------------------------------------------------- bubbles */
+.chat-bubble {
+  border-radius: var(--ds-radius-bubble);
+  padding: 9px 13px 7px;
+  box-shadow: var(--ds-shadow-bubble);
+}
+.chat-bubble--incoming {
+  background: var(--ds-bubble-in);
+}
+.chat-bubble--outgoing {
+  background: var(--ds-bubble-out);
+  color: var(--ds-on-primary);
+}
+.chat-bubble--incoming.chat-bubble--start {
+  border-start-start-radius: var(--ds-radius-bubble-tail);
+}
+.chat-bubble--outgoing.chat-bubble--start {
+  border-start-end-radius: var(--ds-radius-bubble-tail);
+}
+.chat-bubble--incoming.chat-bubble--end {
+  border-end-start-radius: var(--ds-radius-bubble-tail);
+}
+.chat-bubble--outgoing.chat-bubble--end {
+  border-end-end-radius: var(--ds-radius-bubble-tail);
+}
+.chat-bubble__body mark,
+.chat-result mark,
+.chat-list__name mark {
+  background: var(--ds-mark);
+  color: inherit;
+  border-radius: 4px;
+  padding-inline: 1px;
+}
+.chat-bubble--outgoing .msg-link {
+  color: var(--ds-on-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.chat-quote {
+  border-radius: 12px;
+  min-height: var(--ds-target);
+}
+
+/* Wallpapers stay inside the blue family in both modes. */
+.chat-main[data-wallpaper="sage"] {
+  --chat-bg: #e0eefb;
+}
+.chat-main[data-wallpaper="sand"] {
+  --chat-bg: #e7e9fb;
+}
+.chat-main[data-wallpaper="slate"] {
+  --chat-bg: #dde7f4;
+}
+:root[data-theme="dark"] .chat-main[data-wallpaper="sage"] {
+  --chat-bg: #0a1a2e;
+}
+:root[data-theme="dark"] .chat-main[data-wallpaper="sand"] {
+  --chat-bg: #101630;
+}
+:root[data-theme="dark"] .chat-main[data-wallpaper="slate"] {
+  --chat-bg: #0d1a2c;
+}
+
+/* ------------------------------------------------------- list extras */
+.rasha-search-entry {
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  color: var(--ds-muted);
+  font-size: 14.5px;
+  text-align: start;
+}
+.rasha-note {
+  margin: 10px 16px;
+  color: var(--ds-muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.rasha-loaded-note {
+  margin: 8px 2px 0;
+}
+.rasha-pin-mark {
+  display: inline-flex;
+  color: var(--ds-primary-text);
+  line-height: 0;
+}
+.rasha-load-more {
+  display: block;
+  margin: 12px auto 20px;
+  min-height: var(--ds-target);
+}
+.chat-rail__icon {
+  position: relative;
+}
+.chat-rail__badge {
+  position: absolute;
+  top: -6px;
+  inset-inline-end: -10px;
+  min-width: 19px;
+  height: 19px;
+  padding-inline: 5px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-primary-fill);
+  color: var(--ds-on-primary);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 19px;
+  text-align: center;
+}
+.rasha-mini-avatars {
+  display: inline-flex;
+  margin-inline-start: 10px;
+}
+.rasha-mini-avatars .chat-avatar {
+  width: 26px;
+  height: 26px;
+  font-size: 10px;
+  border: 2px solid var(--chat-header);
+  margin-inline-start: -7px;
+}
+.rasha-mini-avatars .chat-avatar:first-child {
+  margin-inline-start: 0;
+}
+@media (max-width: 560px) {
+  .rasha-mini-avatars {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------- unified search */
+.rasha-search {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.rasha-search__controls {
+  padding: 2px 14px 10px;
+  display: grid;
+  gap: 10px;
+}
+.rasha-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rasha-recents {
+  margin: 6px 16px 14px;
+}
+.rasha-recents__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.rasha-recents h3,
+.rasha-contacts h3,
+.rasha-card-title {
+  margin: 0;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rasha-recents .rasha-note {
+  margin-inline: 0;
+}
+.rasha-recents ul,
+.rasha-names,
+.rasha-blocked {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rasha-recents li button {
+  width: 100%;
+  min-height: var(--ds-target);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ds-ink);
+  cursor: pointer;
+  padding-inline: 10px;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.rasha-recents li button:hover {
+  background: var(--chat-hover);
+}
+.rasha-contacts {
+  margin: 8px 16px 20px;
+  padding: 16px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-card-muted);
+}
+.rasha-contacts p {
+  color: var(--ds-muted);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.rasha-contacts .rasha-note {
+  margin-inline: 0;
+}
+.rasha-contacts h4 {
+  margin: 16px 0 4px;
+  font-size: 14px;
+}
+.rasha-names li {
+  padding: 7px 2px;
+  color: var(--ds-ink-2);
+  overflow-wrap: anywhere;
+}
+
+/* ----------------------------------------------------------- starred */
+.rasha-starred-row {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+}
+.rasha-starred-row .chat-result {
+  flex: 1;
+  min-width: 0;
+}
+.rasha-unstar {
+  width: var(--ds-target);
+  min-height: var(--ds-target);
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ds-gold-text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.rasha-unstar:hover {
+  background: var(--chat-hover);
+}
+.chat-empty-state__icon {
+  color: var(--ds-primary-text);
+  background: var(--ds-blue-soft);
+}
+
+/* ---------------------------------------------- profile / settings */
+.rasha-quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 4px 0 14px;
+}
+.rasha-quick-actions button {
+  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-field);
+  background: var(--ds-card-muted);
+  color: var(--ds-primary-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 6px;
+}
+.rasha-card-title {
+  padding: 14px 16px 4px;
+}
+.rasha-toggle-row {
+  width: 100%;
+}
+.rasha-blocked li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+.rasha-blocked__text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.rasha-blocked .button {
+  min-height: var(--ds-target);
+}
+.rasha-appearance-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: var(--ds-radius-field);
+  background: var(--chat-bg);
+  background-image: var(--chat-pattern-image);
+}
+.rasha-preview-bubble {
+  width: fit-content;
+  max-width: 86%;
+  padding: 9px 13px;
+  border-radius: var(--ds-radius-bubble);
+  font-size: var(--msg-size);
+  line-height: 1.55;
+  box-shadow: var(--ds-shadow-bubble);
+}
+.rasha-preview-bubble--in {
+  align-self: flex-start;
+  background: var(--ds-bubble-in);
+  color: var(--ds-ink);
+  border-start-start-radius: var(--ds-radius-bubble-tail);
+}
+.rasha-preview-bubble--out {
+  align-self: flex-end;
+  background: var(--ds-bubble-out);
+  color: var(--ds-on-primary);
+  border-start-end-radius: var(--ds-radius-bubble-tail);
+}
+.rasha-available {
+  color: var(--ds-success-text);
+}
+.rasha-taken {
+  color: var(--ds-danger-text);
+}
+.rasha-fab-choices {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.rasha-fab-choices button {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-field);
+  background: var(--ds-card-muted);
+  color: var(--ds-ink);
+  cursor: pointer;
+  padding: 12px 16px;
+  text-align: start;
+}
+.rasha-fab-choices svg {
+  color: var(--ds-primary-text);
+  flex: 0 0 auto;
+}
+.rasha-fab-choices span {
+  display: grid;
+  gap: 2px;
+}
+.rasha-fab-choices small {
+  color: var(--ds-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-bubble,
+  .chat-reaction,
+  .chat-fab,
+  .chat-chip,
+  .chat-list__menu {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ------------------------------------ Stage 3 visual review fixes
+ * Found by screenshot review (390/360px and desktop, both modes):
+ * the eight 44px reaction buttons overflowed the 280px message menu
+ * (two emojis off-screen), the archived filter chip was clipped at
+ * 390px and mostly hidden at 360px, a few hit areas were still under
+ * 44px, and the quote name crowded the quoted line. */
+.chat-react-picker {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 6px;
+}
+.chat-filters {
+  gap: 5px;
+}
+.chat-filters .chat-chip {
+  padding-inline: 9px;
+  font-size: 13px;
+}
+.chat-segmented button,
+.chat-pinned__main {
+  min-height: var(--ds-target);
+}
+.chat-voice__speed {
+  min-width: var(--ds-target);
+  min-height: var(--ds-target);
+}
+.chat-search__input {
+  min-height: var(--ds-target);
+}
+.mesup-onboarding__dots button {
+  min-width: var(--ds-target);
+  min-height: var(--ds-target);
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.chat-quote {
+  gap: 3px;
+  line-height: 1.65;
+  padding-block: 7px;
+}

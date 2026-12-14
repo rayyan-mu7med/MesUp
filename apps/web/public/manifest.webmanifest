@@ -1,0 +1,14 @@
+{
+  "background_color": "#071426",
+  "dir": "rtl",
+  "display": "standalone",
+  "icons": [
+    { "purpose": "any", "sizes": "192x192", "src": "/icon-192.png", "type": "image/png" },
+    { "purpose": "any", "sizes": "512x512", "src": "/icon-512.png", "type": "image/png" }
+  ],
+  "lang": "ar",
+  "name": "MesUp",
+  "short_name": "MesUp",
+  "start_url": "/",
+  "theme_color": "#0a214e"
+}

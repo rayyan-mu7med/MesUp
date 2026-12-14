@@ -1,0 +1,466 @@
+/* MesUp design system — Rasha's full design (2026-12-13), Stage 2A.
+ *
+ * One home for every colour, radius, spacing and motion token, plus the
+ * small shared primitives Stage 2B screens build on. The legacy token
+ * names (--bg, --chat-*, ...) keep working and are remapped here, so
+ * existing chat CSS picks up the identity without component edits; new
+ * code should prefer the --ds-* names.
+ *
+ * Identity, from the design file: primary #1663e8, deep #0b4fc4, soft
+ * #e3edff, cyan accent, ink #0c1d3a, phone bg #f7faff, chat bg #eaf1fd,
+ * white incoming bubble. Dark is the design's own dark mode, not an
+ * inversion: bg #0b1526, card #13213a, ink #eaf1ff, chat bg #0a1322,
+ * incoming #1a2c4a.
+ *
+ * Contrast was measured (WCAG relative luminance), not assumed, and
+ * three design values were adjusted where text failed 4.5:1:
+ *  - Light muted: the phone-muted #64748f is 4.17:1 on the chat bg, so
+ *    text-muted is the design's own page muted #5b6b86 (5.40 white,
+ *    5.16 bg, 4.75 chat, 4.58 soft). "Faint" text is the same colour:
+ *    there is no lighter text tier that still passes.
+ *  - Dark primary: white on #3b82f6 is 3.68:1 and #3b82f6 text on the
+ *    card is 4.37:1, so fills use the design's deep #2563eb (white
+ *    5.17:1) and primary text uses #7db8f5 (7.69 card, 6.68 bubble).
+ *    #3b82f6 stays as --ds-blue for decoration only. In light, primary
+ *    text on soft would be 4.47:1, so text uses deep #0b4fc4 (6.08).
+ *  - Success/warning/gold/cyan design values are decorative (2.1-3.3:1
+ *    on white); the *-text tokens are the readable versions (all at
+ *    least 4.7:1 on white and chat bg in light, 6.7:1+ in dark).
+ * Sender colours in global.css were checked against the new incoming
+ * bubbles: 5.02-7.90:1 light, 7.01-9.95:1 dark, so they stay.
+ * Read ticks are a graphic, kept at 3.9:1 on the outgoing bubble and
+ * text-safe on panels. Outgoing meta/forwarded text is near-white, not
+ * the old 75-78% white that fell under 4.5:1 on the new blue.
+ *
+ * Font: Alexandria app-wide, as the Stage 1 matrix recommends. It was
+ * already bundled for splash/welcome; fonts.css now also bundles 500.
+ * IBM Plex Sans Arabic stays only as a fallback in the stack. One
+ * numeral system: UI chrome renders Latin digits (times, counts, OTP);
+ * Arabic-Indic input is accepted and converted, never displayed back.
+ *
+ * Touch: --ds-target is 44px. Auth and every primitive here meet it.
+ * Existing chat controls under 44px (list menu, chips, composer and
+ * reaction buttons) are Stage 2B's screen restyle to enlarge — the hit
+ * area must grow even where the visual stays smaller.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Identity */
+  --ds-blue: #1663e8;
+  --ds-blue-deep: #0b4fc4;
+  --ds-blue-soft: #e3edff;
+  --ds-cyan: #19b8d6;
+  --ds-cyan-text: #0e7490;
+  --ds-primary-fill: #1663e8;
+  --ds-primary-fill-hover: #0b4fc4;
+  --ds-primary-text: #0b4fc4;
+  --ds-on-primary: #ffffff;
+  --ds-ink: #0c1d3a;
+  --ds-ink-2: #2c4066;
+  --ds-muted: #5b6b86;
+  --ds-line: #d7e2f2;
+  --ds-line-strong: #b9cbe6;
+  --ds-bg: #f7faff;
+  --ds-card: #ffffff;
+  --ds-card-muted: #eef4ff;
+  --ds-chat-bg: #eaf1fd;
+  --ds-bubble-in: #ffffff;
+  --ds-bubble-out: #1663e8;
+  --ds-green: #16a34a;
+  --ds-success-text: #146c36;
+  --ds-success-surface: #e7f6ec;
+  --ds-amber: #d97706;
+  --ds-warning-text: #9a4a08;
+  --ds-warning-surface: #fdf1e0;
+  --ds-red: #dc2626;
+  --ds-danger-text: #b42318;
+  --ds-danger-surface: #fdecea;
+  --ds-on-danger: #ffffff;
+  --ds-gold: #e8a812;
+  --ds-gold-text: #92600a;
+  --ds-mark: rgb(232 168 18 / 38%);
+  --ds-focus: #0b4fc4;
+  --ds-shadow-card: 0 24px 50px -18px rgb(11 50 120 / 28%);
+  --ds-shadow-pop: 0 16px 40px rgb(11 50 120 / 18%), 0 2px 8px rgb(11 50 120 / 10%);
+  --ds-shadow-bubble: 0 2px 8px rgb(11 50 120 / 8%);
+
+  /* Shape, space, motion */
+  --ds-radius-field: 18px;
+  --ds-radius-card: 22px;
+  --ds-radius-bubble: 20px;
+  --ds-radius-bubble-tail: 6px;
+  --ds-radius-fab: 20px;
+  --ds-radius-tile: 13px;
+  --ds-radius-pill: 999px;
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 20px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+  --ds-target: 44px;
+  --ds-motion: 200ms ease-out;
+  --ds-motion-fast: 160ms ease-out;
+  --ds-font:
+    "Alexandria", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, Arial,
+    sans-serif;
+
+  /* Legacy names, remapped (existing CSS reads these) */
+  --bg: var(--ds-bg);
+  --surface: var(--ds-card);
+  --surface-muted: var(--ds-card-muted);
+  --text: var(--ds-ink);
+  --muted: var(--ds-muted);
+  --border: var(--ds-line);
+  --accent: var(--ds-primary-fill);
+  --accent-strong: var(--ds-primary-text);
+  --on-accent: var(--ds-on-primary);
+  --bubble-in: var(--ds-bubble-in);
+  --bubble-out: var(--ds-bubble-out);
+  --shadow: var(--ds-shadow-card);
+  --focus: var(--ds-focus);
+  --danger: var(--ds-danger-text);
+  --on-danger: var(--ds-on-danger);
+  --danger-surface: var(--ds-danger-surface);
+  --brand-navy: var(--ds-blue-deep);
+  --brand-blue: var(--ds-blue);
+  --brand-cyan: var(--ds-cyan);
+  --brand-ink: var(--ds-ink);
+
+  --chat-primary: var(--ds-primary-fill);
+  --chat-primary-strong: var(--ds-primary-text);
+  --chat-badge: var(--ds-primary-fill);
+  --chat-ticks: #0369a1;
+  --chat-header: #ffffff;
+  --chat-rail: #f7faff;
+  --chat-panel: #ffffff;
+  --chat-bg: var(--ds-chat-bg);
+  --chat-in: var(--ds-bubble-in);
+  --chat-out: var(--ds-bubble-out);
+  --chat-out-text: #ffffff;
+  --chat-text: var(--ds-ink);
+  --chat-text-2: var(--ds-ink-2);
+  --chat-muted: var(--ds-muted);
+  --chat-faint: var(--ds-muted);
+  --chat-line: #e2eaf6;
+  --chat-line-2: var(--ds-line);
+  --chat-icons: #3d5170;
+  --chat-hover: #f0f5fe;
+  --chat-selected: var(--ds-blue-soft);
+  --chat-input: #ffffff;
+  --chat-search: #eef4ff;
+  --chat-chip: #eef4ff;
+  --chat-chip-active: var(--ds-primary-fill);
+  --chat-chip-active-text: #ffffff;
+  --chat-day: #ffffff;
+  --chat-danger: var(--ds-danger-text);
+  --chat-draft: var(--ds-danger-text);
+  --chat-shadow: var(--ds-shadow-bubble);
+  --chat-pop-shadow: var(--ds-shadow-pop);
+  --chat-skeleton: #e2eaf6;
+  --chat-toast: #0c1d3a;
+  --chat-toast-text: #f7faff;
+  --chat-pattern-image: radial-gradient(circle, rgb(11 79 196 / 6%) 1px, transparent 1.4px);
+  --chat-cyan: var(--ds-cyan);
+
+  font-family: var(--ds-font);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ds-blue: #3b82f6;
+  --ds-blue-deep: #2563eb;
+  --ds-blue-soft: #16294d;
+  --ds-cyan: #19b8d6;
+  --ds-cyan-text: #67d7ec;
+  --ds-primary-fill: #2563eb;
+  --ds-primary-fill-hover: #1d4ed8;
+  --ds-primary-text: #7db8f5;
+  --ds-on-primary: #ffffff;
+  --ds-ink: #eaf1ff;
+  --ds-ink-2: #c9d8f2;
+  --ds-muted: #9db0cc;
+  --ds-line: #22334f;
+  --ds-line-strong: #33465f;
+  --ds-bg: #0b1526;
+  --ds-card: #13213a;
+  --ds-card-muted: #16294d;
+  --ds-chat-bg: #0a1322;
+  --ds-bubble-in: #1a2c4a;
+  --ds-bubble-out: #2563eb;
+  --ds-success-text: #4ade80;
+  --ds-success-surface: #122b1e;
+  --ds-warning-text: #fbbf24;
+  --ds-warning-surface: #2e2210;
+  --ds-danger-text: #ff9d8f;
+  --ds-danger-surface: #3a1a16;
+  --ds-on-danger: #3d0a05;
+  --ds-gold-text: #f2c14e;
+  --ds-mark: rgb(232 168 18 / 42%);
+  --ds-focus: #7db8f5;
+  --ds-shadow-card: 0 24px 50px -18px rgb(0 0 0 / 70%);
+  --ds-shadow-pop: 0 16px 40px rgb(0 0 0 / 50%), 0 2px 8px rgb(0 0 0 / 35%);
+  --ds-shadow-bubble: 0 2px 8px rgb(0 0 0 / 35%);
+
+  --chat-ticks: #7dd3fc;
+  --chat-header: #13213a;
+  --chat-rail: #0b1526;
+  --chat-panel: #101c31;
+  --chat-line: #22334f;
+  --chat-line-2: #2c4060;
+  --chat-icons: #a8bacd;
+  --chat-hover: #16294d;
+  --chat-selected: #1a3160;
+  --chat-input: #13213a;
+  --chat-search: #0b1526;
+  --chat-chip: #13213a;
+  --chat-day: #13213a;
+  --chat-danger: #f87171;
+  --chat-draft: #f87171;
+  --chat-skeleton: #1a2c4a;
+  --chat-toast: #eaf1ff;
+  --chat-toast-text: #0c1d3a;
+  --chat-pattern-image: radial-gradient(circle, rgb(125 184 245 / 6%) 1px, transparent 1.4px);
+}
+
+/* Chat reads the app font too; splash/welcome keep their own rules. */
+.chat-main {
+  font-family: var(--ds-font);
+}
+
+/* Numbers in UI chrome: Latin digits, tabular where they line up. */
+time,
+.ds-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.u-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------- shared primitives for Stage 2B ---------------- */
+
+.ds-card {
+  background: var(--ds-card);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-card);
+  color: var(--ds-ink);
+}
+
+.ds-field {
+  display: grid;
+  gap: 5px;
+  background: var(--ds-card);
+  border: 1.5px solid var(--ds-line);
+  border-radius: var(--ds-radius-field);
+  padding: 12px 16px;
+}
+.ds-field > span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ds-muted);
+}
+.ds-field input,
+.ds-field select,
+.ds-field textarea {
+  border: 0;
+  background: none;
+  width: 100%;
+  min-height: var(--ds-target);
+  color: var(--ds-ink);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 0;
+}
+.ds-field:focus-within {
+  border-color: var(--ds-primary-fill);
+  box-shadow: 0 0 0 4px var(--ds-blue-soft);
+}
+.ds-field input:focus-visible,
+.ds-field select:focus-visible,
+.ds-field textarea:focus-visible {
+  outline: none;
+}
+
+.ds-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--ds-target);
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--ds-radius-pill);
+  background: var(--chat-chip);
+  color: var(--ds-ink-2);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background var(--ds-motion-fast),
+    color var(--ds-motion-fast);
+}
+.ds-chip--on {
+  background: var(--ds-primary-fill);
+  color: var(--ds-on-primary);
+}
+
+.ds-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-target);
+  height: var(--ds-target);
+  flex: none;
+  border: 0;
+  border-radius: var(--ds-radius-tile);
+  background: var(--ds-card);
+  color: var(--ds-ink);
+  cursor: pointer;
+  transition: background var(--ds-motion-fast);
+}
+.ds-icon-btn:hover:not(:disabled) {
+  background: var(--ds-card-muted);
+}
+
+.ds-note {
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  font-weight: 600;
+  background: var(--ds-card-muted);
+  color: var(--ds-ink-2);
+}
+.ds-note--warning {
+  background: var(--ds-warning-surface);
+  color: var(--ds-warning-text);
+}
+.ds-note--success {
+  background: var(--ds-success-surface);
+  color: var(--ds-success-text);
+}
+.ds-note--danger {
+  background: var(--ds-danger-surface);
+  color: var(--ds-danger-text);
+}
+
+.ds-mark,
+mark.ds-mark {
+  background: var(--ds-mark);
+  color: inherit;
+  border-radius: 4px;
+  padding-inline: 2px;
+}
+
+/* Buttons, one shape app-wide (design: 18px radius, soft press). */
+.button {
+  min-height: 52px;
+  border-radius: var(--ds-radius-field);
+  transition:
+    background var(--ds-motion-fast),
+    border-color var(--ds-motion-fast),
+    transform var(--ds-motion-fast);
+}
+.button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.button--primary:hover:not(:disabled),
+:root[data-theme="dark"] .button--primary:hover:not(:disabled) {
+  background: var(--ds-primary-fill-hover);
+  color: var(--ds-on-primary);
+}
+.button--soft {
+  border-color: transparent;
+  background: var(--ds-blue-soft);
+  color: var(--ds-primary-text);
+}
+.button--soft:hover:not(:disabled) {
+  background: var(--ds-card-muted);
+}
+.button--quiet {
+  min-height: var(--ds-target);
+}
+.state-panel {
+  border-radius: var(--ds-radius-card);
+  box-shadow: var(--ds-shadow-card);
+}
+
+/* ---------------- long words, every text surface ----------------
+ * Salma's item. The main bubble already broke; quotes truncated to one
+ * line by design stay truncated (ellipsis, no overflow), and every
+ * surface that shows a whole body now breaks anywhere instead of
+ * pushing the layout: bubbles, lightbox caption, search/starred
+ * result bodies, group description, upload labels, notes and cards
+ * 2B adds through .u-break. min-width: 0 is the other half — a flex
+ * child that cannot shrink overflows no matter how text wraps. */
+.u-break,
+.chat-bubble__body,
+.chat-lightbox__caption,
+.chat-result__body,
+.group-info__description,
+.chat-upload__label,
+.ds-note {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.chat-lightbox__caption,
+.chat-result__body {
+  white-space: pre-wrap;
+}
+
+/* Safe links (components/LinkedText). Bidi-isolated so a URL inside
+ * Arabic keeps its own direction; underlined, not colour alone. */
+.msg-link {
+  color: var(--ds-primary-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+}
+.chat-bubble--outgoing .msg-link {
+  color: #ffffff;
+}
+
+/* Contrast fixes on existing surfaces (see header). */
+.chat-bubble--outgoing .chat-bubble__meta,
+.chat-bubble--outgoing .chat-bubble__forwarded {
+  color: rgb(255 255 255 / 94%);
+}
+.chat-bubble--outgoing .chat-ticks--read {
+  color: #bae6fd;
+}
+.chat-bubble--outgoing .chat-document__icon {
+  color: var(--ds-primary-fill);
+}
+.chat-send--ready:hover {
+  background: var(--ds-primary-fill-hover);
+}
+:root[data-theme="dark"] .chat-badge--muted {
+  background: #46586f;
+  color: #ffffff;
+}
+.chat-bubble__body mark {
+  background: var(--ds-mark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .ds-chip,
+  .ds-icon-btn {
+    transition: none;
+  }
+  .button:active:not(:disabled) {
+    transform: none;
+  }
+}

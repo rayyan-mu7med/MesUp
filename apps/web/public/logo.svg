@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>MesUp</title>
+  <defs>
+    <linearGradient id="mesup-blue" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0" stop-color="#0a2e9e" />
+      <stop offset="0.52" stop-color="#075ecf" />
+      <stop offset="1" stop-color="#00a9ce" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#mesup-blue)" />
+  <path
+    d="M368 442 288 374H128V156l128 132 128-132v210"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="62"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

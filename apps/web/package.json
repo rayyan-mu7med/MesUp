@@ -11,9 +11,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/alexandria": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
     "@mesup/shared": "^0.0.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "lucide-react": "^1.91.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "tus-js-client": "^4.3.1"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.3",
